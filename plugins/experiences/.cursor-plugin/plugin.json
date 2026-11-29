@@ -1,0 +1,16 @@
+{
+  "name": "experiences",
+  "displayName": "Experiences",
+  "version": "0.1.0",
+  "description": "Achievement inbox, monthly review, quarterly rollup, and backfill of past employers. Records live in a local clone of amadorgabriel/Experiences (EXPERIENCES_DIR), outside the plugin.",
+  "author": {
+    "name": "Gabriel Rodrigues",
+    "url": "https://github.com/amadorgabriel"
+  },
+  "homepage": "https://github.com/amadorgabriel/amado-skills/tree/main/plugins/experiences",
+  "repository": "https://github.com/amadorgabriel/amado-skills",
+  "license": "MIT",
+  "keywords": ["achievements", "brag-doc", "career", "inbox", "quarterly"],
+  "category": "productivity",
+  "tags": ["achievements", "career", "brag-doc"]
+}

@@ -31,3 +31,7 @@ Restrições levantadas:
 - Instalação no Cursor individual: `scripts/install.ps1` ou `scripts/install.sh`, depois recarregar a janela.
 - Toda mudança de plugin exige atualizar os dois catálogos e os dois `plugin.json`.
 - Cópias antigas das skills em `~/.claude/skills` e `~/.cursor/skills` precisam ser apagadas uma vez; os scripts avisam.
+
+## Nota (2026-11-29)
+
+O plugin `experiences` entrou no marketplace (`achievement-inbox`, `monthly-achievement-review`, `quarterly-rollup`, `experience-backfill`). Os registros ficam no clone local de `amadorgabriel/Experiences` (`EXPERIENCES_DIR`), fora do plugin.

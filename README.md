@@ -1,6 +1,6 @@
 # amado-skills
 
-Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com skills de diário de trabalho e de busca de emprego, rascunhos em evolução e uma curadoria de skills externas.
+Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com skills de diário de trabalho, conquistas e busca de emprego, rascunhos em evolução e uma curadoria de skills externas.
 
 ## Estrutura
 
@@ -9,6 +9,7 @@ Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com sk
 .cursor-plugin/marketplace.json   # mesmo catálogo para Cursor
 plugins/
 ├── diary/                        # plugin: diário de trabalho anonimizado
+├── experiences/                  # plugin: inbox, revisão mensal, trimestre e backfill
 └── job/                          # plugin: CV, conquistas, cover letter e ATS
 skills/
 ├── in-progress/                  # rascunhos autorais ainda fora de plugins
@@ -19,11 +20,12 @@ scripts/
 docs/
 ├── adr/                          # decisões de arquitetura do repositório
 ├── diary/                        # docs humanas do plugin diary
+├── experiences/                  # docs humanas do plugin experiences
 ├── job/                          # docs humanas do plugin job
 └── writing-skills.md             # guia de autoria e publicação de skills
 ```
 
-Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `diary` grava em `~/.diary/` e o `job` em `~/.job/`.
+Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `diary` grava em `~/.diary/`, o `job` em `~/.job/` e o `experiences` no clone local de `amadorgabriel/Experiences`.
 
 ## Plugins
 
@@ -33,6 +35,15 @@ Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-
 | --- | --- | --- | --- |
 | [`diary`](plugins/diary/skills/diary/SKILL.md) | Usuário (`/diary`) | Diário em `~/.diary/AAAA-MM-DD.md` e `.html`: recap, conquistas, desafios e soluções, alterações por projeto, papéis, STAR/XYZ e próximos passos | [docs/diary/diary.md](docs/diary/diary.md) |
 | [`privacy-guardrail`](plugins/diary/skills/privacy-guardrail/SKILL.md) | Modelo | Anonimiza registros: pessoas viram cargos, empresas viram descrições, sem dados da LGPD | [docs/diary/privacy-guardrail.md](docs/diary/privacy-guardrail.md) |
+
+### experiences
+
+| Skill | Invocação | O que entrega | Documentação |
+| --- | --- | --- | --- |
+| [`achievement-inbox`](plugins/experiences/skills/achievement-inbox/SKILL.md) | Modelo | Bullet com data e hora em `inbox/AAAA-MM.md` no clone de Experiences, ou scan do dia | [docs/experiences/achievement-inbox.md](docs/experiences/achievement-inbox.md) |
+| [`monthly-achievement-review`](plugins/experiences/skills/monthly-achievement-review/SKILL.md) | Usuário | Fechamento do mês em Ação + Impacto + Métrica + Evidência, com sanitização | [docs/experiences/monthly-achievement-review.md](docs/experiences/monthly-achievement-review.md) |
+| [`quarterly-rollup`](plugins/experiences/skills/quarterly-rollup/SKILL.md) | Usuário | `quarterly/AAAA-QN.md` e itens STAR em `brag-doc.md` | [docs/experiences/quarterly-rollup.md](docs/experiences/quarterly-rollup.md) |
+| [`experience-backfill`](plugins/experiences/skills/experience-backfill/SKILL.md) | Usuário | Autoentrevista de empresa anterior em `companies/<empresa>.md` | [docs/experiences/experience-backfill.md](docs/experiences/experience-backfill.md) |
 
 ### job
 
@@ -56,6 +67,7 @@ Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-
 ```text
 /plugin marketplace add amadorgabriel/amado-skills
 /plugin install diary@amadorgabriel
+/plugin install experiences@amadorgabriel
 /plugin install job@amadorgabriel
 ```
 

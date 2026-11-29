@@ -13,6 +13,11 @@
       "description": "Diário de trabalho anonimizado a partir das sessões do agente (skills diary e privacy-guardrail)."
     },
     {
+      "name": "experiences",
+      "source": "plugins/experiences",
+      "description": "Conquistas: inbox do mês, revisão mensal, rollup trimestral e backfill de empresas anteriores."
+    },
+    {
       "name": "job",
       "source": "plugins/job",
       "description": "Busca de emprego: pipeline de CV, commits para CV, exportação Word, cover letter e ATS."

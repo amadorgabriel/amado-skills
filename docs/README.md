@@ -19,6 +19,15 @@ As skills de agente **não** ficam nesta pasta. A fonte (o `SKILL.md` que o agen
 | [`diary`](../plugins/diary/skills/diary/SKILL.md) | [diary/diary.md](./diary/diary.md) |
 | [`privacy-guardrail`](../plugins/diary/skills/privacy-guardrail/SKILL.md) | [diary/privacy-guardrail.md](./diary/privacy-guardrail.md) |
 
+## Plugin experiences
+
+| Skill | Doc |
+| --- | --- |
+| [`achievement-inbox`](../plugins/experiences/skills/achievement-inbox/SKILL.md) | [experiences/achievement-inbox.md](./experiences/achievement-inbox.md) |
+| [`monthly-achievement-review`](../plugins/experiences/skills/monthly-achievement-review/SKILL.md) | [experiences/monthly-achievement-review.md](./experiences/monthly-achievement-review.md) |
+| [`quarterly-rollup`](../plugins/experiences/skills/quarterly-rollup/SKILL.md) | [experiences/quarterly-rollup.md](./experiences/quarterly-rollup.md) |
+| [`experience-backfill`](../plugins/experiences/skills/experience-backfill/SKILL.md) | [experiences/experience-backfill.md](./experiences/experience-backfill.md) |
+
 ## Plugin job
 
 | Skill | Doc |

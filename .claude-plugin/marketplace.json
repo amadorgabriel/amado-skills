@@ -16,6 +16,13 @@
       "keywords": ["diary", "journal", "privacy"]
     },
     {
+      "name": "experiences",
+      "source": "./plugins/experiences",
+      "description": "Conquistas: inbox do mês, revisão mensal, rollup trimestral e backfill de empresas anteriores.",
+      "category": "productivity",
+      "keywords": ["achievements", "brag-doc", "career", "inbox"]
+    },
+    {
       "name": "job",
       "source": "./plugins/job",
       "description": "Busca de emprego: pipeline de CV, commits para CV, exportação Word, cover letter e ATS.",
