@@ -1,6 +1,6 @@
 # amado-skills
 
-Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com skills de diário de trabalho e de busca de emprego, rascunhos em evolução e uma curadoria de skills externas.
+Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com skills de carreira, rascunhos em evolução e uma curadoria de skills externas.
 
 ## Estrutura
 
@@ -8,8 +8,8 @@ Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com sk
 .claude-plugin/marketplace.json   # marketplace para Claude Code (amadorgabriel)
 .cursor-plugin/marketplace.json   # mesmo catálogo para Cursor
 plugins/
-├── diary/                        # plugin: diário de trabalho anonimizado
-└── job/                          # plugin: CV, conquistas, cover letter e ATS
+└── career/                       # plugin: inbox, revisão mensal, trimestre e backfill
+archive/                          # plugins congelados, fora do catálogo e da instalação
 skills/
 ├── in-progress/                  # rascunhos autorais ainda fora de plugins
 └── external/                     # cópias congeladas de skills de terceiros, por autor
@@ -18,31 +18,22 @@ scripts/
 └── install.sh                    # instalador WSL / Linux / macOS / Git Bash
 docs/
 ├── adr/                          # decisões de arquitetura do repositório
-├── diary/                        # docs humanas do plugin diary
-├── job/                          # docs humanas do plugin job
+├── career/                       # docs humanas do plugin career
 └── writing-skills.md             # guia de autoria e publicação de skills
 ```
 
-Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `diary` grava em `~/.diary/` e o `job` em `~/.job/`.
+Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `career` grava no clone local de `amadorgabriel/Experiences`.
 
 ## Plugins
 
-### diary
+### career
 
 | Skill | Invocação | O que entrega | Documentação |
 | --- | --- | --- | --- |
-| [`diary`](plugins/diary/skills/diary/SKILL.md) | Usuário (`/diary`) | Diário em `~/.diary/AAAA-MM-DD.md` e `.html`: recap, conquistas, desafios e soluções, alterações por projeto, papéis, STAR/XYZ e próximos passos | [docs/diary/diary.md](docs/diary/diary.md) |
-| [`privacy-guardrail`](plugins/diary/skills/privacy-guardrail/SKILL.md) | Modelo | Anonimiza registros: pessoas viram cargos, empresas viram descrições, sem dados da LGPD | [docs/diary/privacy-guardrail.md](docs/diary/privacy-guardrail.md) |
-
-### job
-
-| Skill | Invocação | O que entrega | Documentação |
-| --- | --- | --- | --- |
-| [`summarize-cv`](plugins/job/skills/summarize-cv/SKILL.md) | Usuário | Pipeline de CV: metas, experiência, masters PT/EN e versão por vaga | [docs/job/summarize-cv.md](docs/job/summarize-cv.md) |
-| [`git-commits-to-cv`](plugins/job/skills/git-commits-to-cv/SKILL.md) | Usuário | Conquistas (XYZ + STAR) a partir de histórico git | [docs/job/git-commits-to-cv.md](docs/job/git-commits-to-cv.md) |
-| [`cv-md-to-docx`](plugins/job/skills/cv-md-to-docx/SKILL.md) | Usuário | Masters e CVs adaptados de Markdown para Word `.docx` | [docs/job/cv-md-to-docx.md](docs/job/cv-md-to-docx.md) |
-| [`cover-letter`](plugins/job/skills/cover-letter/SKILL.md) | Modelo | Carta de apresentação para vaga, indicação ou transição | [docs/job/cover-letter.md](docs/job/cover-letter.md) |
-| [`resume-ats-optimizer`](plugins/job/skills/resume-ats-optimizer/SKILL.md) | Modelo | Compatibilidade ATS e cobertura de palavras-chave | [docs/job/resume-ats-optimizer.md](docs/job/resume-ats-optimizer.md) |
+| [`achievement-inbox`](plugins/career/skills/achievement-inbox/SKILL.md) | Modelo | Bullet com data e hora em `inbox/AAAA-MM.md` no clone de Experiences, ou scan do dia | [docs/career/achievement-inbox.md](docs/career/achievement-inbox.md) |
+| [`monthly-achievement-review`](plugins/career/skills/monthly-achievement-review/SKILL.md) | Usuário | Fechamento do mês em Ação + Impacto + Métrica + Evidência, com sanitização | [docs/career/monthly-achievement-review.md](docs/career/monthly-achievement-review.md) |
+| [`quarterly-rollup`](plugins/career/skills/quarterly-rollup/SKILL.md) | Usuário | `quarterly/AAAA-QN.md` e itens STAR em `brag-doc.md` | [docs/career/quarterly-rollup.md](docs/career/quarterly-rollup.md) |
+| [`experience-backfill`](plugins/career/skills/experience-backfill/SKILL.md) | Usuário | Autoentrevista de empresa anterior em `companies/<empresa>.md` | [docs/career/experience-backfill.md](docs/career/experience-backfill.md) |
 
 ## Outros buckets
 
@@ -55,8 +46,7 @@ Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-
 
 ```text
 /plugin marketplace add amadorgabriel/amado-skills
-/plugin install diary@amadorgabriel
-/plugin install job@amadorgabriel
+/plugin install career@amadorgabriel
 ```
 
 ### Cursor
@@ -71,19 +61,17 @@ Instalam os plugins no Cursor e as skills soltas (`in-progress/` e `external/`) 
 
 ```powershell
 .\scripts\install.ps1                         # tudo, para Claude Code e Cursor
-.\scripts\install.ps1 diary lesson            # só um plugin e uma skill
-.\scripts\install.ps1 -Agents cursor job      # só o plugin job, só no Cursor
+.\scripts\install.ps1 career lesson           # só um plugin e uma skill
+.\scripts\install.ps1 -Agents cursor career   # só o plugin career, só no Cursor
 ```
 
 **WSL / Linux / macOS / Git Bash:**
 
 ```sh
 scripts/install.sh                            # tudo, para Claude Code e Cursor
-scripts/install.sh diary lesson               # só um plugin e uma skill
-AGENTS=cursor scripts/install.sh job          # só o plugin job, só no Cursor
+scripts/install.sh career lesson              # só um plugin e uma skill
+AGENTS=cursor scripts/install.sh career       # só o plugin career, só no Cursor
 ```
-
-> **Migração:** se você instalou versões antigas por cópia, apague `diary`, `privacy-guardrail`, `summarize-cv`, `git-commits-to-cv`, `cv-md-to-docx`, `cover-letter` e `resume-ats-optimizer` de `~/.claude/skills` e `~/.cursor/skills`. Os scripts avisam quando encontram essas cópias.
 
 ## Regras, autoria e decisões
 

@@ -10,6 +10,6 @@ Rascunhos autorais em validação no uso diário, ainda fora de plugins.
 
 ## Skills
 
-Nenhuma no momento. As skills autorais estão publicadas nos plugins [`diary`](../../plugins/diary/) e [`job`](../../plugins/job/).
+Nenhuma no momento. As skills autorais publicadas estão no plugin [`career`](../../plugins/career/).
 
 Stub local: `optimize-linkedin` fica em `in-progress/_/` (gitignored).

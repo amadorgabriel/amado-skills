@@ -2,7 +2,7 @@
 skills/_
 skills/in-progress/_/**
 
-# Personal data that must never be committed (skills write to ~/.job and ~/.diary)
+# Personal data stays outside this repo (career writes to the Experiences clone)
 **/output/
 *.docx
 

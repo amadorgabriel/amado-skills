@@ -10,7 +10,7 @@ Os substitutos confirmados ficam em `~/.diary/.aliases.md`, um mapa local e priv
 
 - **Modo de invocação:** automática pelo modelo, ao escrever diário, relatório de trabalho, notas de reunião ou qualquer registro compartilhável do seu trabalho.
 - **Usada por:** [diary](./diary.md) e, no futuro, `/report`.
-- **Fora do escopo:** currículo, cover letter e LinkedIn ([summarize-cv](../job/summarize-cv.md), [cover-letter](../job/cover-letter.md)), onde os nomes dos seus empregadores são intencionais.
+- **Fora do escopo:** currículo, cover letter e LinkedIn ([summarize-cv](../../job/docs/summarize-cv.md), [cover-letter](../../job/docs/cover-letter.md)), onde os nomes dos seus empregadores são intencionais.
 
 ## Dúvidas comuns
 

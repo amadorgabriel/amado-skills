@@ -9,18 +9,11 @@
   },
   "plugins": [
     {
-      "name": "diary",
-      "source": "./plugins/diary",
-      "description": "Diário de trabalho anonimizado a partir das sessões do agente (skills diary e privacy-guardrail).",
+      "name": "career",
+      "source": "./plugins/career",
+      "description": "Carreira: inbox de conquistas, revisão mensal, rollup trimestral e backfill de empresas anteriores.",
       "category": "productivity",
-      "keywords": ["diary", "journal", "privacy"]
-    },
-    {
-      "name": "job",
-      "source": "./plugins/job",
-      "description": "Busca de emprego: pipeline de CV, commits para CV, exportação Word, cover letter e ATS.",
-      "category": "productivity",
-      "keywords": ["career", "cv", "resume", "cover-letter", "ats"]
+      "keywords": ["career", "achievements", "brag-doc", "inbox"]
     }
   ]
 }

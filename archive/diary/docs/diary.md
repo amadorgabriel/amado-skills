@@ -11,7 +11,7 @@ O diário é anonimizado pela skill [privacy-guardrail](./privacy-guardrail.md):
 - **Modo de invocação:** explícita pelo usuário (`/diary`, com `disable-model-invocation: true`).
 - **Use quando:** terminar uma sessão relevante ou o dia de trabalho.
 - **Para o relatório semanal:** o futuro `/report`, no mesmo plugin, vai ler os diários como fonte.
-- **Para bullets de CV a partir de um repositório inteiro:** use [git-commits-to-cv](../job/git-commits-to-cv.md), do plugin `job`.
+- **Para bullets de CV a partir de um repositório inteiro:** use [git-commits-to-cv](../../job/docs/git-commits-to-cv.md), do plugin `job`.
 
 ## Dúvidas comuns
 
