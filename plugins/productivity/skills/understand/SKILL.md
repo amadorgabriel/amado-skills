@@ -15,7 +15,7 @@ A later skill turns Backlog items into Todo stories. This skill leaves the issue
 
 Columns on every team: Backlog, Todo, In Progress, In Review, Done, Canceled.
 
-The Linear workspace document `Contrato de issues` is the source of truth for the title, the project name, and the dash rules. Open that document when the Linear MCP can. When it states a stricter rule, follow the document.
+The Linear workspace document `contrato de issues` (team `work`, https://linear.app/amadorgabriel/document/contrato-de-issues-f2af0c18806b) is the source of truth for the title, the project name, and the dash rules. Open that document when the Linear MCP can. When it states a stricter rule, follow the document.
 
 Use the connected Linear MCP for every Linear read and write. When it is not connected, stop and say so.
 
@@ -80,7 +80,7 @@ Done when the title is lowercase kebab-case and every required section has conte
 
 ## 5. Contract check
 
-Check the title, the project name, and the body before the user sees them. `Contrato de issues` is the source of truth. Read it in this step when it is not open yet.
+Check the title, the project name, and the body before the user sees them. `contrato de issues` (team `work`, https://linear.app/amadorgabriel/document/contrato-de-issues-f2af0c18806b) is the source of truth. Read it in this step when it is not open yet.
 
 - No em dash (U+2014) and no en dash (U+2013). Use a comma, a period, a colon, parentheses, or a plain hyphen (U+002D). A plain hyphen in a compound word or in the kebab-case title passes.
 - The title is lowercase ASCII kebab-case.

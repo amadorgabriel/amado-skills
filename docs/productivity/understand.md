@@ -2,7 +2,7 @@
 
 ## O que faz
 
-Transforma uma descrição livre de um problema em uma única issue no Linear, na coluna Backlog do projeto certo. Antes de criar, a skill resume o problema em uma frase, pergunta só o que falta, escolhe o projeto, procura issues parecidas e confere o rascunho contra o documento `Contrato de issues`.
+Transforma uma descrição livre de um problema em uma única issue no Linear, na coluna Backlog do projeto certo. Antes de criar, a skill resume o problema em uma frase, pergunta só o que falta, escolhe o projeto, procura issues parecidas e confere o rascunho contra o documento `contrato de issues` (time `work`, https://linear.app/amadorgabriel/document/contrato-de-issues-f2af0c18806b).
 
 A issue sai no idioma da mensagem de quem chamou. Os títulos das seções ficam os do modelo: Problema, Contexto, Critérios de aceite, Fora do escopo e, quando houver nota, Notas técnicas.
 
@@ -24,7 +24,7 @@ O rascunho aparece primeiro. A skill cria a issue depois de um OK explícito, co
 A skill mostra as parecidas no projeto (identificador, título, status e link). Se for a mesma, ela para e devolve o link da que já existe.
 
 **Onde está o contrato de título, projeto e travessão?**
-No documento do Linear chamado `Contrato de issues`. Ele é a fonte da verdade. O título fica em kebab-case minúsculo, o nome do projeto em minúsculas, e o texto não leva travessão (U+2014) nem meia-risca (U+2013). Hífen simples em palavra composta e no título continua válido.
+No documento do Linear `contrato de issues`, no time `work`: https://linear.app/amadorgabriel/document/contrato-de-issues-f2af0c18806b. Ele é a fonte da verdade. O título fica em kebab-case minúsculo, o nome do projeto em minúsculas, e o texto não leva travessão (U+2014) nem meia-risca (U+2013). Hífen simples em palavra composta e no título continua válido.
 
 ## Está funcionando se
 
