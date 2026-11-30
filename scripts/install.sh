@@ -4,9 +4,10 @@
 # from the marketplace (/plugin marketplace add amadorgabriel/amado-skills), so only a hint is printed.
 # Loose skills (skills/in-progress/<skill>, skills/external/<author>/<skill>) are flattened into
 # ~/.claude/skills and ~/.cursor/skills. Skips _/ and deprecated/. Fails on skill name collisions.
+# archive/ is frozen and is not scanned. diary and job are refused if they reappear under plugins/.
 # usage:
 #   scripts/install.sh [plugin-or-skill ...]
-#   AGENTS=cursor scripts/install.sh job
+#   AGENTS=cursor scripts/install.sh career
 set -euo pipefail
 
 R="$(cd "$(dirname "$0")/.." && pwd)"
@@ -32,6 +33,12 @@ register_skill() {
 for plugin_dir in "$PLUGINS_ROOT"/*; do
   [ -f "$plugin_dir/.cursor-plugin/plugin.json" ] || continue
   plugin="$(basename "$plugin_dir")"
+  case "$plugin" in
+    diary|job)
+      echo "error: plugin '$plugin' is frozen in archive/ and is not installed" >&2
+      exit 1
+      ;;
+  esac
   PLUGIN_PATHS["$plugin"]="$plugin_dir"
   for skill_dir in "$plugin_dir"/skills/*; do
     [ -f "$skill_dir/SKILL.md" ] || continue

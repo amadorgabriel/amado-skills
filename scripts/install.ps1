@@ -9,12 +9,13 @@ prints that hint.
 
 Loose skills (skills/in-progress/<skill> and skills/external/<author>/<skill>) are flattened by skill name into
 ~/.claude/skills and ~/.cursor/skills. Skips _/ and deprecated/. Fails on skill name collisions, including
-skills shipped inside plugins.
+skills shipped inside plugins. archive/ is frozen and is not scanned. diary and job are refused if they
+reappear under plugins/.
 
 .EXAMPLE
 .\scripts\install.ps1
-.\scripts\install.ps1 diary lesson
-.\scripts\install.ps1 -Agents cursor job
+.\scripts\install.ps1 career lesson
+.\scripts\install.ps1 -Agents cursor career
 #>
 [CmdletBinding(PositionalBinding = $false)]
 param(
@@ -45,6 +46,9 @@ function Register-Skill {
 
 if (Test-Path $PluginsRoot) {
   Get-ChildItem -Path $PluginsRoot -Directory | Where-Object { Test-Path (Join-Path $_.FullName ".cursor-plugin\plugin.json") } | ForEach-Object {
+    if ($_.Name -in @("diary", "job")) {
+      throw "Plugin '$($_.Name)' is frozen in archive/ and is not installed."
+    }
     $Plugins[$_.Name] = $_.FullName
     $pluginName = $_.Name
     Get-ChildItem -Path (Join-Path $_.FullName "skills") -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName "SKILL.md") } | ForEach-Object {

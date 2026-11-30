@@ -12,19 +12,11 @@ As skills de agente **não** ficam nesta pasta. A fonte (o `SKILL.md` que o agen
 - **ADRs:** [docs/adr/](./adr/) registra decisões de estrutura e instalação.
 - **Guia de autoria:** [writing-skills.md](./writing-skills.md).
 
-## Plugin diary
+## Plugin career
 
 | Skill | Doc |
 | --- | --- |
-| [`diary`](../plugins/diary/skills/diary/SKILL.md) | [diary/diary.md](./diary/diary.md) |
-| [`privacy-guardrail`](../plugins/diary/skills/privacy-guardrail/SKILL.md) | [diary/privacy-guardrail.md](./diary/privacy-guardrail.md) |
-
-## Plugin job
-
-| Skill | Doc |
-| --- | --- |
-| [`summarize-cv`](../plugins/job/skills/summarize-cv/SKILL.md) | [job/summarize-cv.md](./job/summarize-cv.md) |
-| [`git-commits-to-cv`](../plugins/job/skills/git-commits-to-cv/SKILL.md) | [job/git-commits-to-cv.md](./job/git-commits-to-cv.md) |
-| [`cv-md-to-docx`](../plugins/job/skills/cv-md-to-docx/SKILL.md) | [job/cv-md-to-docx.md](./job/cv-md-to-docx.md) |
-| [`cover-letter`](../plugins/job/skills/cover-letter/SKILL.md) | [job/cover-letter.md](./job/cover-letter.md) |
-| [`resume-ats-optimizer`](../plugins/job/skills/resume-ats-optimizer/SKILL.md) | [job/resume-ats-optimizer.md](./job/resume-ats-optimizer.md) |
+| [`achievement-inbox`](../plugins/career/skills/achievement-inbox/SKILL.md) | [career/achievement-inbox.md](./career/achievement-inbox.md) |
+| [`monthly-achievement-review`](../plugins/career/skills/monthly-achievement-review/SKILL.md) | [career/monthly-achievement-review.md](./career/monthly-achievement-review.md) |
+| [`quarterly-rollup`](../plugins/career/skills/quarterly-rollup/SKILL.md) | [career/quarterly-rollup.md](./career/quarterly-rollup.md) |
+| [`experience-backfill`](../plugins/career/skills/experience-backfill/SKILL.md) | [career/experience-backfill.md](./career/experience-backfill.md) |

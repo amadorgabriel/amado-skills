@@ -17,7 +17,7 @@ disable-model-invocation: true # inclua quando for apenas por chamada explícita
 
 - **Frontmatter obrigatório:** `name` e `description` como strings válidas em YAML, com `name` idêntico ao nome da pasta da skill.
 - **Arquivos irmãos:** coloque referências extensas, templates ou estilos em arquivos separados (`STYLE.md`, `references/`, `scripts/`) e aponte para eles a partir de `SKILL.md`, carregando apenas quando o fluxo precisar.
-- **Dados do usuário:** nunca dentro da pasta da skill. Plugins são copiados para um cache que é substituído a cada atualização; use uma pasta em `~` (`~/.diary/`, `~/.job/`).
+- **Dados do usuário:** nunca dentro da pasta da skill. Plugins são copiados para um cache que é substituído a cada atualização; grave fora do plugin (o `career` usa o clone de `amadorgabriel/Experiences`, via `EXPERIENCES_DIR`).
 - **Estilo:** siga a regra sem travessão (U+2014) definida em [AGENTS.md](../AGENTS.md).
 
 ## Escolha de invocação
