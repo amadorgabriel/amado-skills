@@ -1,6 +1,6 @@
 # amado-skills
 
-Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com skills de carreira, rascunhos em evolução e uma curadoria de skills externas.
+Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com skills de carreira, triagem de issues no Linear, rascunhos em evolução e uma curadoria de skills externas.
 
 ## Estrutura
 
@@ -8,7 +8,8 @@ Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com sk
 .claude-plugin/marketplace.json   # marketplace para Claude Code (amadorgabriel)
 .cursor-plugin/marketplace.json   # mesmo catálogo para Cursor
 plugins/
-└── career/                       # plugin: inbox, revisão mensal, trimestre e backfill
+├── career/                       # plugin: inbox, revisão mensal, trimestre e backfill
+└── productivity/                 # plugin: /understand, uma issue Linear no Backlog
 drafts/                           # rascunhos autorais por plugin, só o script
 skills/
 └── external/                     # cópias congeladas de skills de terceiros, por autor
@@ -19,10 +20,11 @@ scripts/
 docs/
 ├── adr/                          # decisões de arquitetura do repositório
 ├── career/                       # docs humanas do plugin career
+├── productivity/                 # doc humana de /understand
 └── writing-skills.md             # guia de autoria e publicação de skills
 ```
 
-Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `career` grava no clone local de `amadorgabriel/career-data` (`CAREER_DATA_DIR`).
+Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `career` grava no clone local de `amadorgabriel/career-data` (`CAREER_DATA_DIR`), e o `productivity` grava a issue no Linear.
 
 ## Plugins
 
@@ -34,6 +36,12 @@ Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-
 | [`monthly-achievement-review`](plugins/career/skills/monthly-achievement-review/SKILL.md) | Usuário | Mês sanitizado em `sanitized/<slug>/achievements/AAAA-MM.md` | [docs/career/monthly-achievement-review.md](docs/career/monthly-achievement-review.md) |
 | [`quarterly-rollup`](plugins/career/skills/quarterly-rollup/SKILL.md) | Usuário | `sanitized/quarterly/AAAA-QN.md` e a seção STAR em `sanitized/brag-doc.md` | [docs/career/quarterly-rollup.md](docs/career/quarterly-rollup.md) |
 | [`experience-backfill`](plugins/career/skills/experience-backfill/SKILL.md) | Usuário | Autoentrevista em `sanitized/<slug>/profile.md` | [docs/career/experience-backfill.md](docs/career/experience-backfill.md) |
+
+### productivity
+
+| Skill | Invocação | O que entrega | Documentação |
+| --- | --- | --- | --- |
+| [`understand`](plugins/productivity/skills/understand/SKILL.md) | Usuário (`/understand`) | Uma issue Linear em Backlog, no projeto certo, depois do OK | [docs/productivity/understand.md](docs/productivity/understand.md) |
 
 ## Outros buckets
 
@@ -48,6 +56,7 @@ Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-
 ```text
 /plugin marketplace add amadorgabriel/amado-skills
 /plugin install career@amadorgabriel
+/plugin install productivity@amadorgabriel
 ```
 
 ### Cursor

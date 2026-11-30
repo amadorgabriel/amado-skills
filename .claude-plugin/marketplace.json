@@ -14,6 +14,13 @@
       "description": "Carreira: inbox de conquistas, revisão mensal, rollup trimestral e backfill de empresas anteriores.",
       "category": "productivity",
       "keywords": ["career", "achievements", "brag-doc", "inbox"]
+    },
+    {
+      "name": "productivity",
+      "source": "./plugins/productivity",
+      "description": "Triagem: uma descrição livre vira uma issue Linear no Backlog do projeto certo.",
+      "category": "productivity",
+      "keywords": ["linear", "issues", "backlog", "understand"]
     }
   ]
 }
