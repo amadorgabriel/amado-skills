@@ -1,6 +1,7 @@
 # Local-only skills and stubs (not part of the public showcase)
 skills/_
-skills/in-progress/_/**
+plugins/*/skills/_/
+drafts/*/_/
 
 # Personal data stays outside this repo (career writes to the career-data clone)
 **/output/

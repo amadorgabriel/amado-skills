@@ -7,9 +7,9 @@ Plugins (plugins/<plugin>/) are copied to ~/.cursor/plugins/local/<plugin> for C
 plugins from the marketplace instead (/plugin marketplace add amadorgabriel/amado-skills), so the script only
 prints that hint.
 
-Loose skills (skills/in-progress/<skill> and skills/external/<author>/<skill>) are flattened by skill name into
+Loose skills (drafts/<plugin>/<skill> and skills/external/<author>/<skill>) are flattened by skill name into
 ~/.claude/skills and ~/.cursor/skills. Skips _/ and deprecated/. Fails on skill name collisions, including
-skills shipped inside plugins. archive/ is frozen and is not scanned. diary and job are refused if they
+skills shipped inside plugins. frozen-plugins/ is not scanned. diary and job are refused if they
 reappear under plugins/.
 
 .EXAMPLE
@@ -30,6 +30,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $SkillsRoot = Join-Path $RepoRoot "skills"
 $PluginsRoot = Join-Path $RepoRoot "plugins"
+$DraftsRoot = Join-Path $RepoRoot "drafts"
 
 $Skills = @{}
 $Plugins = @{}
@@ -47,11 +48,11 @@ function Register-Skill {
 if (Test-Path $PluginsRoot) {
   Get-ChildItem -Path $PluginsRoot -Directory | Where-Object { Test-Path (Join-Path $_.FullName ".cursor-plugin\plugin.json") } | ForEach-Object {
     if ($_.Name -in @("diary", "job")) {
-      throw "Plugin '$($_.Name)' is frozen in archive/ and is not installed."
+      throw "Plugin '$($_.Name)' is frozen in frozen-plugins/ and is not installed."
     }
     $Plugins[$_.Name] = $_.FullName
     $pluginName = $_.Name
-    Get-ChildItem -Path (Join-Path $_.FullName "skills") -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName "SKILL.md") } | ForEach-Object {
+    Get-ChildItem -Path (Join-Path $_.FullName "skills") -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "_" -and (Test-Path (Join-Path $_.FullName "SKILL.md")) } | ForEach-Object {
       if ($PluginSkills.ContainsKey($_.Name)) {
         throw "Skill name collision for '$($_.Name)': plugins '$($PluginSkills[$_.Name])' and '$pluginName' both ship it."
       }
@@ -76,6 +77,15 @@ Get-ChildItem -Path $SkillsRoot -Directory | Where-Object { $_.Name -notin @("_"
       if (Test-Path (Join-Path $_.FullName "SKILL.md")) {
         Register-Skill -Name $_.Name -Label $bucket -SkillPath $_.FullName
       }
+    }
+  }
+}
+
+if (Test-Path $DraftsRoot) {
+  Get-ChildItem -Path $DraftsRoot -Directory | Where-Object { $_.Name -ne "_" } | ForEach-Object {
+    $plugin = $_.Name
+    Get-ChildItem -Path $_.FullName -Directory | Where-Object { $_.Name -ne "_" -and (Test-Path (Join-Path $_.FullName "SKILL.md")) } | ForEach-Object {
+      Register-Skill -Name $_.Name -Label "drafts/$plugin" -SkillPath $_.FullName
     }
   }
 }

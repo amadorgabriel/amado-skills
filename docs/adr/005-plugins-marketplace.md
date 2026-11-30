@@ -34,4 +34,4 @@ Restrições levantadas:
 
 ## Nota (2026-11-29)
 
-`diary` e `job` saíram da distribuição e foram para `archive/`. O plugin distribuído é `career` (inbox, revisão mensal, rollup trimestral e backfill). Os registros ficam no clone local de `amadorgabriel/career-data` (`CAREER_DATA_DIR`).
+`diary` e `job` saíram da distribuição e foram para `frozen-plugins/`. O plugin distribuído é `career` (inbox, revisão mensal, rollup trimestral e backfill). Os registros ficam no clone local de `amadorgabriel/career-data` (`CAREER_DATA_DIR`). O eixo `skills/in-progress/` foi substituído pela [ADR 006](./006-plugin-is-the-distribution-unit.md).

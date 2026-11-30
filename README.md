@@ -9,10 +9,10 @@ Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com sk
 .cursor-plugin/marketplace.json   # mesmo catálogo para Cursor
 plugins/
 └── career/                       # plugin: inbox, revisão mensal, trimestre e backfill
-archive/                          # plugins congelados, fora do catálogo e da instalação
+drafts/                           # rascunhos autorais por plugin, só o script
 skills/
-├── in-progress/                  # rascunhos autorais ainda fora de plugins
 └── external/                     # cópias congeladas de skills de terceiros, por autor
+frozen-plugins/                   # plugins congelados, fora do catálogo e da instalação
 scripts/
 ├── install.ps1                   # instalador Windows (PowerShell)
 └── install.sh                    # instalador WSL / Linux / macOS / Git Bash
@@ -37,8 +37,9 @@ Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-
 
 ## Outros buckets
 
-- **Rascunhos ([skills/in-progress/](skills/in-progress/)):** skills autorais em validação que ainda não entraram em um plugin. Instaladas pelos scripts como skills soltas.
+- **Rascunhos ([drafts/](drafts/)):** `drafts/<plugin>/<skill>/`, instalados pelos scripts como skills soltas. Fora do marketplace.
 - **Skills externas ([skills/external/](skills/external/)):** cópias congeladas em `skills/external/<autor>/<skill>/` (`code-review`, `lesson`, `writing-for-agents`). Instaladas pelos scripts, nunca exportadas em plugins.
+- **Plugins congelados ([frozen-plugins/](frozen-plugins/)):** fora dos catálogos e dos scripts.
 
 ## Instalação
 
@@ -55,7 +56,7 @@ Para conta individual, o Cursor carrega plugins locais de `~/.cursor/plugins/loc
 
 ### Scripts
 
-Instalam os plugins no Cursor e as skills soltas (`in-progress/` e `external/`) em `~/.claude/skills` e `~/.cursor/skills`. Para o Claude Code, apenas mostram o comando do marketplace. É seguro rodar de novo.
+Instalam os plugins no Cursor e as skills soltas (`drafts/` e `external/`) em `~/.claude/skills` e `~/.cursor/skills`. Para o Claude Code, apenas mostram o comando do marketplace. É seguro rodar de novo.
 
 **Windows (PowerShell):**
 
