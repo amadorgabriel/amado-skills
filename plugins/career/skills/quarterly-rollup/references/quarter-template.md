@@ -1,12 +1,12 @@
 # Quarter file and brag doc
 
-Body text is Brazilian Portuguese. A clone template replaces the matching skeleton: `templates/quarter.md`, `templates/brag-doc.md`.
+Body text is Brazilian Portuguese. A clone template replaces the matching skeleton: `docs/templates/quarter.md`, `docs/templates/brag-doc.md`. Follow `docs/schema/frontmatter.md` when that file exists.
 
 Substitute `{{YYYY}}` and `{{QN}}`. `{{QN}}` is the digit `1`, `2`, `3`, or `4`, so `{{YYYY}}-Q{{QN}}` becomes `2026-Q4`.
 
 ## Quarter file
 
-Path: `quarterly/{{YYYY}}-Q{{QN}}.md`.
+Path: `sanitized/quarterly/{{YYYY}}-Q{{QN}}.md`. Read the months from `sanitized/<slug>/achievements/YYYY-MM.md`.
 
 - **Temas:** three to six labels taken from the month files.
 - **Principais conquistas:** the strongest items. Copy Ação, Impacto, Métrica, and Evidência from the month files, including the metric mark.
@@ -47,7 +47,7 @@ generated: YYYY-MM-DD
 
 ## Brag doc section
 
-`brag-doc.md` is the running STAR record. Create it from the skeleton below when it is missing. When `## {{YYYY}}-Q{{QN}}` already exists, replace that section and leave every other section as it is.
+`sanitized/brag-doc.md` is the running STAR record. Create it from the skeleton below when it is missing. When `## {{YYYY}}-Q{{QN}}` already exists, replace that section and leave every other section as it is.
 
 Pick at most three items for the section. Prefer what the user called the biggest win in each month file. When more than three candidates remain and the user has not chosen, ask once which three go into the brag doc.
 

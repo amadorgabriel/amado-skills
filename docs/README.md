@@ -6,9 +6,10 @@ As skills de agente **não** ficam nesta pasta. A fonte (o `SKILL.md` que o agen
 
 - **Fonte da skill:**
   - Publicadas em plugins: `plugins/<plugin>/skills/<skill>/`
-  - Rascunhos em validação: `skills/in-progress/<skill>/`
+  - Rascunhos versionados: `drafts/<plugin>/<skill>/`
   - Skills de terceiros: `skills/external/<autor>/<skill>/`
-- **Docs humanas:** `docs/<plugin>/<skill>.md` para skills publicadas; `docs/in-progress/<skill>.md` opcional para rascunhos; skills externas não têm página.
+  - Plugins congelados: `frozen-plugins/<plugin>/`
+- **Docs humanas:** `docs/<plugin>/<skill>.md` para skills publicadas. Rascunhos e skills externas não têm página.
 - **ADRs:** [docs/adr/](./adr/) registra decisões de estrutura e instalação.
 - **Guia de autoria:** [writing-skills.md](./writing-skills.md).
 

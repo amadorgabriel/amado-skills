@@ -6,7 +6,7 @@ The pass keeps the user's own work, employers, public tools, and evidence keys. 
 
 ## Denylist
 
-`prompts/confidencial.md` in the clone, one term per line:
+`companies/<slug>/confidencial.md` in the clone, one term per line. `<slug>` is the company slug of this run.
 
 ```markdown
 - NomeDoCliente: cliente
@@ -32,12 +32,12 @@ Public tool names stay (Jira, GitHub, Teams, Slack).
 
 ## Sweep, diff, save
 
-1. When `prompts/confidencial.md` is missing, create it as described above, then continue.
+1. When `companies/<slug>/confidencial.md` is missing, create it as described above, then continue.
 2. Rewrite the draft until a full reread finds no denylist term, no code block, no secret, and no item from the remove list.
 3. Show a sanitization diff: the draft before this pass against the draft after it. Say when the pass changed nothing.
-4. When the target file already exists, also show the unified diff of the accepted text against the file on disk. For a quarter run, show that diff for `quarterly/YYYY-QN.md` and for `brag-doc.md`.
+4. When the sanitized target already exists, also show the unified diff of the accepted text against that file. For a quarter run, show that diff for `sanitized/quarterly/YYYY-QN.md` and for `sanitized/brag-doc.md`.
 5. Wait. On edits, apply them, sweep again, and show the diffs again.
-6. Write only the accepted text. Do not write a draft file beside it.
+6. Write the accepted text under `sanitized/`. The monthly raw draft is the separate file `companies/<slug>/achievements/YYYY-MM.md`, written before this diff. Do not write another draft beside the sanitized file.
 
 On a re-run, keep every existing line marked `confirmada` and the whole `## Notas do usuário` section, including when that section is empty.
 

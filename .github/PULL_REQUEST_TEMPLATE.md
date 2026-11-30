@@ -18,7 +18,7 @@
 - [ ] Frontmatter: `name` é igual ao nome da pasta
 - [ ] Frontmatter: `description` diz o que a skill faz e quando usar
 - [ ] `disable-model-invocation: true` quando a skill for apenas por invocação explícita
-- [ ] Doc humana em `docs/<plugin>/<skill>.md` (publicada) ou `docs/in-progress/<skill>.md` (em validação)
+- [ ] Doc humana em `docs/<plugin>/<skill>.md` quando a skill está publicada
 - [ ] Plugin alterado: `version` nos dois `plugin.json`, e os dois `marketplace.json` atualizados se um plugin entrou ou saiu
 - [ ] `claude plugin validate .` passa
 - [ ] Nenhum dado pessoal nem link para fora do plugin dentro de `plugins/`

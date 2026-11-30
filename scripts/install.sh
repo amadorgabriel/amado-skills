@@ -2,9 +2,9 @@
 # Installs this repo's plugins and loose skills for Claude Code and Cursor. Safe to re-run.
 # Plugins (plugins/<plugin>/) go to ~/.cursor/plugins/local/<plugin> for Cursor; Claude Code installs them
 # from the marketplace (/plugin marketplace add amadorgabriel/amado-skills), so only a hint is printed.
-# Loose skills (skills/in-progress/<skill>, skills/external/<author>/<skill>) are flattened into
+# Loose skills (drafts/<plugin>/<skill>, skills/external/<author>/<skill>) are flattened into
 # ~/.claude/skills and ~/.cursor/skills. Skips _/ and deprecated/. Fails on skill name collisions.
-# archive/ is frozen and is not scanned. diary and job are refused if they reappear under plugins/.
+# frozen-plugins/ is not scanned. diary and job are refused if they reappear under plugins/.
 # usage:
 #   scripts/install.sh [plugin-or-skill ...]
 #   AGENTS=cursor scripts/install.sh career
@@ -13,6 +13,7 @@ set -euo pipefail
 R="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS_ROOT="$R/skills"
 PLUGINS_ROOT="$R/plugins"
+DRAFTS_ROOT="$R/drafts"
 AGENTS_CSV="${AGENTS:-claude,cursor}"
 
 declare -A SKILL_PATHS=()
@@ -35,7 +36,7 @@ for plugin_dir in "$PLUGINS_ROOT"/*; do
   plugin="$(basename "$plugin_dir")"
   case "$plugin" in
     diary|job)
-      echo "error: plugin '$plugin' is frozen in archive/ and is not installed" >&2
+      echo "error: plugin '$plugin' is frozen in frozen-plugins/ and is not installed" >&2
       exit 1
       ;;
   esac
@@ -43,6 +44,7 @@ for plugin_dir in "$PLUGINS_ROOT"/*; do
   for skill_dir in "$plugin_dir"/skills/*; do
     [ -f "$skill_dir/SKILL.md" ] || continue
     name="$(basename "$skill_dir")"
+    [ "$name" = "_" ] && continue
     if [ -n "${PLUGIN_SKILLS[$name]:-}" ]; then
       echo "error: skill name collision for '$name': plugins '${PLUGIN_SKILLS[$name]}' and '$plugin' both ship it" >&2
       exit 1
@@ -76,6 +78,20 @@ for bucket_dir in "$SKILLS_ROOT"/*; do
     done
   fi
 done
+
+if [ -d "$DRAFTS_ROOT" ]; then
+  for plugin_dir in "$DRAFTS_ROOT"/*; do
+    [ -d "$plugin_dir" ] || continue
+    plugin="$(basename "$plugin_dir")"
+    [ "$plugin" = "_" ] && continue
+    for skill_dir in "$plugin_dir"/*; do
+      [ -f "$skill_dir/SKILL.md" ] || continue
+      name="$(basename "$skill_dir")"
+      [ "$name" = "_" ] && continue
+      register_skill "$name" "drafts/$plugin" "$skill_dir"
+    done
+  done
+fi
 
 selected_plugins=()
 selected_skills=()

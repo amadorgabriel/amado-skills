@@ -1,9 +1,10 @@
 ---
 name: experience-backfill
 description: >-
-  Guided self-interview that writes one past employer to
-  companies/<slug>.md in the Experiences clone, with Ação + Impacto +
-  Métrica + Evidência and STAR. Explicit invocation only.
+  Guided self-interview that writes one employer to
+  sanitized/<slug>/profile.md in the career-data clone, with Ação +
+  Impacto + Métrica + Evidência and STAR. Slugs: codurance-protege
+  (default), spott, etiqueta-certa, senai-istic. Explicit invocation only.
 disable-model-invocation: true
 argument-hint: "[empresa]"
 ---
@@ -16,11 +17,11 @@ Resolve the clone in [../../references/clone.md](../../references/clone.md). Met
 
 ## 1. Name the company
 
-The argument is the company name. When it is missing, ask once: "Qual empresa, e qual era o seu papel?"
+The argument is the company name or slug. Resolve it in [../../references/clone.md](../../references/clone.md). When it is missing, ask once: "Qual empresa? Slugs: codurance-protege, spott, etiqueta-certa, senai-istic." If the answer skips the name, use `codurance-protege`.
 
-Build `<slug>` as in the company template. Read `companies/<slug>.md` when it already exists; this run updates that file.
+Read `sanitized/<slug>/profile.md` when it already exists; this run updates that file.
 
-Done when the company name, the slug, and the output path are fixed.
+Done when the company name, the slug, and `sanitized/<slug>/profile.md` are fixed.
 
 ## 2. Interview
 
@@ -42,7 +43,7 @@ Follow the company template. Pair each conquista with a STAR block of the same t
 
 On a re-run, keep `confirmada` lines and `## Notas do usuário`.
 
-Run the sanitization pass and write `companies/<slug>.md` after the user accepts.
+Run the sanitization pass and write `sanitized/<slug>/profile.md` after the user accepts. The denylist is `companies/<slug>/confidencial.md`.
 
 Done when the file on disk equals the accepted text.
 

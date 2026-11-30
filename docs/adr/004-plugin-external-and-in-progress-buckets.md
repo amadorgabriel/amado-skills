@@ -22,3 +22,7 @@ Com a adoção de skills de terceiros (`lesson`, `code-review`, `writing-for-age
 ## Nota (2026-11-24)
 
 Não há skills autorais promovidas no momento. `.claude-plugin/plugin.json` mantém o plugin, com o array `skills` vazio. As antigas skills de `skills/portfolio/` (e as docs humanas que estavam em `docs/portfolio/`) passaram para `skills/in-progress/` e `docs/in-progress/`. A instalação no dia a dia é feita pelos scripts em `scripts/`. Skills em `in-progress/` podem ter página em `docs/in-progress/` enquanto são validadas; skills em `external/` continuam sem docs até graduarem.
+
+## Nota (2026-11-30)
+
+O eixo `skills/in-progress/` foi substituído pela [ADR 006](./006-plugin-is-the-distribution-unit.md). `skills/external/` continua fora do marketplace.

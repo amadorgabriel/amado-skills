@@ -1,13 +1,13 @@
 # Month file template
 
-Contract for `achievements/YYYY/YYYY-MM.md`. Keep these headings. Body text is Brazilian Portuguese.
+Contract for `sanitized/<slug>/achievements/YYYY-MM.md` and for the raw draft `companies/<slug>/achievements/YYYY-MM.md`. Keep these headings. Body text is Brazilian Portuguese.
 
-A clone file `templates/month.md` replaces this skeleton. Substitute `{{YYYY-MM}}` and `{{YYYY}}`.
+A clone file `docs/templates/month.md` replaces this skeleton. Substitute `{{YYYY-MM}}` and `{{YYYY}}`. Follow `docs/schema/frontmatter.md` when that file exists.
 
 ## Rules
 
 - One file per month.
-- Every bullet in `inbox/YYYY-MM.md` is either folded into a conquista or listed under `## Inbox não promovido`.
+- Every bullet in `companies/<slug>/inbox/YYYY-MM.md` is either folded into a conquista or listed under `## Inbox não promovido`.
 - Every conquista has Ação, Impacto, Métrica, and Evidência. Métrica uses the three marks in [the metrics reference](../../../references/metrics.md).
 - `## Resumo` is two to four sentences.
 - `## Bullets de CV` has two or three bullets.

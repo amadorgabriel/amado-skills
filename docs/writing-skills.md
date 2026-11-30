@@ -17,7 +17,7 @@ disable-model-invocation: true # inclua quando for apenas por chamada explícita
 
 - **Frontmatter obrigatório:** `name` e `description` como strings válidas em YAML, com `name` idêntico ao nome da pasta da skill.
 - **Arquivos irmãos:** coloque referências extensas, templates ou estilos em arquivos separados (`STYLE.md`, `references/`, `scripts/`) e aponte para eles a partir de `SKILL.md`, carregando apenas quando o fluxo precisar.
-- **Dados do usuário:** nunca dentro da pasta da skill. Plugins são copiados para um cache que é substituído a cada atualização; grave fora do plugin (o `career` usa o clone de `amadorgabriel/Experiences`, via `EXPERIENCES_DIR`).
+- **Dados do usuário:** nunca dentro da pasta da skill. Plugins são copiados para um cache que é substituído a cada atualização; grave fora do plugin (o `career` usa o clone de `amadorgabriel/career-data`, via `CAREER_DATA_DIR`).
 - **Estilo:** siga a regra sem travessão (U+2014) definida em [AGENTS.md](../AGENTS.md).
 
 ## Escolha de invocação
@@ -32,9 +32,9 @@ disable-model-invocation: true # inclua quando for apenas por chamada explícita
 | Destino | Uso | Exportada em plugin? |
 | --- | --- | --- |
 | `plugins/<plugin>/skills/<skill>/` | Skill autoral publicada | Sim |
-| `skills/in-progress/<skill>/` | Rascunho autoral em validação | Não |
+| `drafts/<plugin>/<skill>/` | Rascunho autoral versionado, só o script | Não |
 | `skills/external/<autor>/<skill>/` | Cópia congelada de skill de terceiros | Nunca |
-| `skills/_/` (gitignored) | Rascunho privado só da máquina local | Não |
+| `plugins/<plugin>/skills/_/` (gitignored) | Rascunho privado só da máquina local | Não |
 
 Para skills externas, coloque a cópia congelada em `skills/external/<autor>/<skill>/`, só com os arquivos brutos da skill (por exemplo `SKILL.md`).
 
@@ -56,8 +56,7 @@ plugins/<plugin>/
 ## Documentação por skill
 
 - Skills em plugins têm página humana em `docs/<plugin>/<skill>.md`.
-- Skills em `in-progress/` podem ter página em `docs/in-progress/<skill>.md`.
-- Skills em `external/` não têm página em `docs/`.
+- Skills em `drafts/` e em `external/` não têm página em `docs/`.
 
 A página orienta quem decide se deve usar a skill, sem repetir o passo a passo de `SKILL.md`, seguindo quatro seções:
 
@@ -66,9 +65,9 @@ A página orienta quem decide se deve usar a skill, sem repetir o passo a passo 
 3. `## Dúvidas comuns`: perguntas reais e diretas sobre limites, saídas ou pré-requisitos.
 4. `## Está funcionando se`: sinais observáveis no resultado sem precisar abrir `SKILL.md`.
 
-## Checklist de publicação (de `in-progress/` para um plugin)
+## Checklist de publicação (de `drafts/<plugin>/` para o plugin)
 
-1. Mover a pasta de `skills/in-progress/<skill>/` para `plugins/<plugin>/skills/<skill>/` (ou criar o plugin, com os dois `plugin.json`, e registrá-lo nos dois `marketplace.json`).
+1. Mover a pasta de `drafts/<plugin>/<skill>/` para `plugins/<plugin>/skills/<skill>/` (ou criar o plugin, com os dois `plugin.json`, e registrá-lo nos dois `marketplace.json`).
 2. Garantir que a skill não grava dados dentro da própria pasta e não tem links para fora do plugin.
 3. Mover ou criar `docs/<plugin>/<skill>.md` com as quatro seções acima.
 4. Listar a skill no `README.md` do plugin e no `README.md` da raiz, com link para `SKILL.md` e para a doc.

@@ -6,11 +6,11 @@ The month window is local: `YYYY-MM-01` inclusive through the first instant of t
 
 Use the `gh` login already configured on the machine. A failed `gh` or `jira` command ends that source.
 
-Optional files in `prompts/` override a probe when they exist. Read them before probing that source.
+Optional files in `docs/prompts/` override a probe when they exist. Read them before probing that source. Write the collected notes for the month to `companies/<slug>/sources/YYYY-MM.md`, including each status. That directory is the raw source store.
 
 ## Inbox
 
-Read `inbox/YYYY-MM.md`. A missing file is `vazio`.
+Read `companies/<slug>/inbox/YYYY-MM.md`. A missing file is `vazio`.
 
 ## Jira
 
@@ -22,7 +22,7 @@ Default JQL:
 assignee = currentUser() AND statusCategory CHANGED TO Done DURING ("START", "END")
 ```
 
-When `prompts/jira-done.jql` exists, use it instead, with `{{START}}`, `{{END}}`, and `{{TODAY}}` replaced.
+When `docs/prompts/jira-done.jql` exists, use it instead, with `{{START}}`, `{{END}}`, and `{{TODAY}}` replaced.
 
 Probe order:
 
@@ -70,13 +70,13 @@ A paste moves the source to `coletado`.
 Read text files from the first directory that exists:
 
 1. `TRANSCRIPTS_DIR`
-2. The single path in `prompts/transcripts-path`
+2. The single path in `docs/prompts/transcripts-path`
 
 Keep files whose name or last-modified time falls in the window. Pull decisions, feedback, and commitments attributed to the user. Other people's personal data is removed in the sanitization pass.
 
 ## Codurance Slack
 
-Use a Slack tool in this session when one exists. When `prompts/slack-channels.md` lists channels, search those. Otherwise use workspace search for the window. Keep announcements, kudos, and training notes that involve the user. A tool that requires a channel and has no list is `ausente`.
+Use a Slack tool in this session when one exists. When `docs/prompts/slack-channels.md` lists channels, search those. Otherwise use workspace search for the window. Keep announcements, kudos, and training notes that involve the user. A tool that requires a channel and has no list is `ausente`.
 
 ## Gmail
 
@@ -84,8 +84,8 @@ Use a Gmail tool in this session when one exists. Search the window for announce
 
 ## Courses
 
-Use a training-platform tool in this session when one exists, or read an export path in `prompts/courses-path`. Keep completed courses and dates in the window.
+Use a training-platform tool in this session when one exists, or read an export path in `docs/prompts/courses-path`. Keep completed courses and dates in the window.
 
 ## Memento
 
-Use a Memento tool, or an export path in `prompts/memento-path`, or `MEMENTO_EXPORT`. Copy hour totals the export already shows, per project or client label. A missing total is not calculated later; the metric stays `[MÉTRICA A CONFIRMAR]`.
+Use a Memento tool, or an export path in `docs/prompts/memento-path`, or `MEMENTO_EXPORT`. Copy hour totals the export already shows, per project or client label. A missing total is not calculated later; the metric stays `[MÉTRICA A CONFIRMAR]`.
