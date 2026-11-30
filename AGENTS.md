@@ -27,6 +27,16 @@ Antes de criar uma nova skill, editar um `SKILL.md` ou atualizar `AGENTS.md`:
 - Leia o guia de manutenção do repositório em [docs/writing-skills.md](./docs/writing-skills.md).
 - Consulte a referência vendored [skills/external/mattpocock/writing-for-agents/SKILL.md](./skills/external/mattpocock/writing-for-agents/SKILL.md) e [SKILL-MECHANICS.md](./skills/external/mattpocock/writing-for-agents/SKILL-MECHANICS.md).
 
+## Pull requests
+
+O arquivo [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md) é o corpo de todo PR.
+
+- Ao criar o PR por API, envie esse modelo já preenchido. A API não cola o arquivo sozinha.
+- Ao abrir pelo compare do GitHub, o arquivo aparece vazio e a mensagem do commit pode vir acima. Substitua cada linha `PREENCHA`. Não deixe o modelo em branco.
+- Marque ao menos um tipo e repita os nomes na linha `Tipo marcado`.
+- Na checklist, marque só o que foi verificado. No resto, deixe a caixa vazia e escreva `(não se aplica)`.
+- Um corpo que ainda contém `PREENCHA`, ou com o tipo inteiro desmarcado, não está pronto.
+
 ## Skills pessoais de engenharia fora do repo
 
 Estas skills ficam apenas localmente em `~/.cursor/skills/` (ou `~/.claude/skills/`): `grilling`, `domain-modeling`, `grill-with-docs`, `tlc-spec-driven` e `autofix`. `code-review` fica versionada em `skills/external/coderabbitai/code-review/`.
