@@ -23,3 +23,7 @@ Um rascunho dentro do plugin seria publicado. Uma skill de terceiro dentro de um
 - Publicar uma skill é movê-la de `drafts/<plugin>/` para `plugins/<plugin>/skills/` e registrá-la no README e em `docs/<plugin>/`.
 - `skills/in-progress/` deixa de existir.
 - `code-review`, `lesson` e `writing-for-agents` permanecem em `skills/external/`.
+
+## Nota (2026-11-30)
+
+Plugins distribuídos em `plugins/`: `career` e `productivity` (skill `/understand`, uma issue Linear no Backlog). Publicar `productivity` seguiu a decisão desta ADR: pasta autocontida, os dois catálogos e a doc em `docs/productivity/`.

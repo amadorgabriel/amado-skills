@@ -21,3 +21,9 @@ As skills de agente **não** ficam nesta pasta. A fonte (o `SKILL.md` que o agen
 | [`monthly-achievement-review`](../plugins/career/skills/monthly-achievement-review/SKILL.md) | [career/monthly-achievement-review.md](./career/monthly-achievement-review.md) |
 | [`quarterly-rollup`](../plugins/career/skills/quarterly-rollup/SKILL.md) | [career/quarterly-rollup.md](./career/quarterly-rollup.md) |
 | [`experience-backfill`](../plugins/career/skills/experience-backfill/SKILL.md) | [career/experience-backfill.md](./career/experience-backfill.md) |
+
+## Plugin productivity
+
+| Skill | Doc |
+| --- | --- |
+| [`understand`](../plugins/productivity/skills/understand/SKILL.md) | [productivity/understand.md](./productivity/understand.md) |

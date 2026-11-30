@@ -11,6 +11,11 @@
       "name": "career",
       "source": "plugins/career",
       "description": "Carreira: inbox de conquistas, revisão mensal, rollup trimestral e backfill de empresas anteriores."
+    },
+    {
+      "name": "productivity",
+      "source": "plugins/productivity",
+      "description": "Triagem: uma descrição livre vira uma issue Linear no Backlog do projeto certo."
     }
   ]
 }

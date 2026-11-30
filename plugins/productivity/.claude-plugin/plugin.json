@@ -1,0 +1,13 @@
+{
+  "name": "productivity",
+  "version": "0.1.0",
+  "description": "Turn a free-form problem into one Linear issue in the Backlog of the right project. The issue is created only after confirmation. Invoke /understand.",
+  "author": {
+    "name": "Gabriel Rodrigues",
+    "url": "https://github.com/amadorgabriel"
+  },
+  "homepage": "https://github.com/amadorgabriel/amado-skills/tree/main/plugins/productivity",
+  "repository": "https://github.com/amadorgabriel/amado-skills",
+  "license": "MIT",
+  "keywords": ["linear", "issues", "backlog", "understand"]
+}
