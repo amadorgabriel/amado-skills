@@ -22,7 +22,7 @@ docs/
 └── writing-skills.md             # guia de autoria e publicação de skills
 ```
 
-Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `career` grava no clone local de `amadorgabriel/Experiences`.
+Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `career` grava no clone local de `amadorgabriel/career-data` (`CAREER_DATA_DIR`).
 
 ## Plugins
 
@@ -30,10 +30,10 @@ Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-
 
 | Skill | Invocação | O que entrega | Documentação |
 | --- | --- | --- | --- |
-| [`achievement-inbox`](plugins/career/skills/achievement-inbox/SKILL.md) | Modelo | Bullet com data e hora em `inbox/AAAA-MM.md` no clone de Experiences, ou scan do dia | [docs/career/achievement-inbox.md](docs/career/achievement-inbox.md) |
-| [`monthly-achievement-review`](plugins/career/skills/monthly-achievement-review/SKILL.md) | Usuário | Fechamento do mês em Ação + Impacto + Métrica + Evidência, com sanitização | [docs/career/monthly-achievement-review.md](docs/career/monthly-achievement-review.md) |
-| [`quarterly-rollup`](plugins/career/skills/quarterly-rollup/SKILL.md) | Usuário | `quarterly/AAAA-QN.md` e itens STAR em `brag-doc.md` | [docs/career/quarterly-rollup.md](docs/career/quarterly-rollup.md) |
-| [`experience-backfill`](plugins/career/skills/experience-backfill/SKILL.md) | Usuário | Autoentrevista de empresa anterior em `companies/<empresa>.md` | [docs/career/experience-backfill.md](docs/career/experience-backfill.md) |
+| [`achievement-inbox`](plugins/career/skills/achievement-inbox/SKILL.md) | Modelo | Bullet com data e hora em `companies/<slug>/inbox/AAAA-MM.md`, ou scan do dia | [docs/career/achievement-inbox.md](docs/career/achievement-inbox.md) |
+| [`monthly-achievement-review`](plugins/career/skills/monthly-achievement-review/SKILL.md) | Usuário | Mês sanitizado em `sanitized/<slug>/achievements/AAAA-MM.md` | [docs/career/monthly-achievement-review.md](docs/career/monthly-achievement-review.md) |
+| [`quarterly-rollup`](plugins/career/skills/quarterly-rollup/SKILL.md) | Usuário | `sanitized/quarterly/AAAA-QN.md` e a seção STAR em `sanitized/brag-doc.md` | [docs/career/quarterly-rollup.md](docs/career/quarterly-rollup.md) |
+| [`experience-backfill`](plugins/career/skills/experience-backfill/SKILL.md) | Usuário | Autoentrevista em `sanitized/<slug>/profile.md` | [docs/career/experience-backfill.md](docs/career/experience-backfill.md) |
 
 ## Outros buckets
 

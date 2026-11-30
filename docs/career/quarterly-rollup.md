@@ -2,14 +2,14 @@
 
 ## O que faz
 
-Lê os três arquivos mensais de um trimestre e grava `quarterly/AAAA-QN.md` com temas, principais conquistas e crescimento de competência. Atualiza `brag-doc.md` com até três itens prontos para entrevista, no formato STAR (Situação, Tarefa, Ação, Resultado).
+Lê os três arquivos `sanitized/<slug>/achievements/AAAA-MM.md` de um trimestre (slug padrão `codurance-protege`) e grava `sanitized/quarterly/AAAA-QN.md` com temas, principais conquistas e crescimento de competência. Atualiza `sanitized/brag-doc.md` com até três itens prontos para entrevista, no formato STAR (Situação, Tarefa, Ação, Resultado), na seção `## AAAA-QN`.
 
 As métricas são copiadas dos meses, com a mesma marca (confirmada, estimada ou placeholder). O passe de sanitização mostra o diff dos dois arquivos antes de gravar.
 
 ## Quando usar
 
 - **Modo de invocação:** explícita (`/quarterly-rollup`). Rode a cada três meses, no fim de março, junho, setembro ou dezembro.
-- **Use quando:** os três meses já tiverem arquivo em `achievements/`, ou quando você aceitar seguir com os meses que existirem.
+- **Use quando:** os três meses já tiverem arquivo em `sanitized/<slug>/achievements/`, ou quando você aceitar seguir com os meses que existirem.
 - **Para produzir um mês que falta:** use [monthly-achievement-review](./monthly-achievement-review.md). Esta skill não escreve o arquivo mensal.
 
 ## Dúvidas comuns
@@ -25,7 +25,7 @@ No máximo três. Se houver mais candidatos e você não tiver escolhido, a skil
 
 ## Está funcionando se
 
-- `quarterly/AAAA-QN.md` cita os arquivos mensais lidos e nomeia os que faltaram.
+- `sanitized/quarterly/AAAA-QN.md` cita os arquivos mensais lidos e nomeia os que faltaram.
 - Cada conquista principal repete a métrica do mês, sem número novo.
-- `brag-doc.md` tem a seção `## AAAA-QN` em STAR, e o restante do arquivo permaneceu.
+- `sanitized/brag-doc.md` tem a seção `## AAAA-QN` em STAR, e o restante do arquivo permaneceu.
 - O diff foi mostrado antes de gravar, e a resposta sugere uma mensagem de commit.

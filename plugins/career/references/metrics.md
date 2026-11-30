@@ -12,4 +12,4 @@ Each **Métrica** line is exactly one of:
 
 Hours, counts, durations, percentages, and money follow the same three marks. A total copied from Memento or another export is `confirmada` and names that export. A sum that no export already printed stays `[MÉTRICA A CONFIRMAR]`.
 
-The same mark travels into CV bullets, STAR results, the quarter file, and `brag-doc.md`. A later skill copies the mark; it does not upgrade `estimada` to `confirmada`.
+The same mark travels into CV bullets, STAR results, the quarter file, and `sanitized/brag-doc.md`. A later skill copies the mark; it does not upgrade `estimada` to `confirmada`.

@@ -2,7 +2,7 @@
 skills/_
 skills/in-progress/_/**
 
-# Personal data stays outside this repo (career writes to the Experiences clone)
+# Personal data stays outside this repo (career writes to the career-data clone)
 **/output/
 *.docx
 

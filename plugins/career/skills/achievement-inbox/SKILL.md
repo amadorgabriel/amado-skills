@@ -1,11 +1,12 @@
 ---
 name: achievement-inbox
 description: >-
-  Appends one timestamped achievement bullet to inbox/YYYY-MM.md in the
-  Experiences clone, with an optional tag and evidence link. Use when the
-  user says "anota conquista" or "inbox de conquistas" (capture), or asks
-  for "scan do dia" (today's merged pull requests and Jira tickets moved
-  to done).
+  Appends one timestamped achievement bullet to
+  companies/<slug>/inbox/YYYY-MM.md in the career-data clone, with an
+  optional tag and evidence link. Use when the user says "anota conquista"
+  or "inbox de conquistas" (capture), or asks for "scan do dia" (today's
+  merged pull requests and Jira tickets moved to done). Default slug is
+  codurance-protege.
 argument-hint: "[texto da conquista | scan do dia]"
 ---
 
@@ -13,7 +14,7 @@ argument-hint: "[texto da conquista | scan do dia]"
 
 Capture one achievement during the month. Speed beats completeness: at most two questions, then write.
 
-Resolve the clone in [../../references/clone.md](../../references/clone.md). The month file is `inbox/YYYY-MM.md` for the clock's current month.
+Resolve the clone and the company slug in [../../references/clone.md](../../references/clone.md). The month file is `companies/<slug>/inbox/YYYY-MM.md` for the clock's current month.
 
 ## Branch
 
@@ -46,7 +47,7 @@ Jira tickets assigned to the current user whose status category became Done toda
 jira issue list -q 'assignee = currentUser() AND statusCategory CHANGED TO Done AFTER startOfDay()' --plain
 ```
 
-When `prompts/jira-done.jql` exists, use that JQL with `{{TODAY}}` set to the local date.
+When `docs/prompts/jira-done.jql` exists, use that JQL with `{{TODAY}}` set to the local date.
 
 Show the combined list numbered. Ask once: "Quais itens entram no inbox? Responda com os números e, se quiser, uma frase por item." An empty choice keeps nothing.
 
@@ -56,7 +57,7 @@ Done when each kept item is a bullet and items the user left out are absent.
 
 ## Append
 
-When `inbox/YYYY-MM.md` is missing, create it from `templates/inbox.md` in the clone, or from [references/inbox-template.md](references/inbox-template.md). Substitute `{{YYYY-MM}}`.
+When `companies/<slug>/inbox/YYYY-MM.md` is missing, create it from `docs/templates/inbox.md` in the clone, or from [references/inbox-template.md](references/inbox-template.md). Substitute `{{YYYY-MM}}`. When `docs/schema/frontmatter.md` exists, its keys are the frontmatter.
 
 Append after the existing body. Preserve every existing line.
 
@@ -70,8 +71,8 @@ When the same `Evidência:` value is already in the file, skip that bullet and n
 
 This file stays raw. The monthly review sanitizes what it promotes.
 
-Done when each new bullet is at the end of `inbox/YYYY-MM.md` and every previous line is unchanged.
+Done when each new bullet is at the end of `companies/<slug>/inbox/YYYY-MM.md` and every previous line is unchanged.
 
 ## Reply
 
-Reply with the file path and the bullets written. Stop.
+Reply with the slug, the file path, and the bullets written. Stop.

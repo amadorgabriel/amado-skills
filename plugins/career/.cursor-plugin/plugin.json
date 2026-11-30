@@ -2,7 +2,7 @@
   "name": "career",
   "displayName": "Career",
   "version": "0.1.0",
-  "description": "Achievement inbox, monthly review, quarterly rollup, and backfill of past employers. Records live in a local clone of amadorgabriel/Experiences (EXPERIENCES_DIR), outside the plugin.",
+  "description": "Achievement inbox, monthly review, quarterly rollup, and backfill of past employers. Records live in a local clone of amadorgabriel/career-data (CAREER_DATA_DIR), outside the plugin.",
   "author": {
     "name": "Gabriel Rodrigues",
     "url": "https://github.com/amadorgabriel"

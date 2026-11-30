@@ -14,7 +14,7 @@ O repositório é um marketplace de plugins para Claude Code (`.claude-plugin/ma
 
 - Cada plugin é autocontido: `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/`. Links entre skills só valem dentro do mesmo plugin (sem `..` para fora dele).
 - Ao adicionar ou remover um plugin, atualize os dois `marketplace.json` e valide com `claude plugin validate .`.
-- Dados pessoais nunca ficam dentro de um plugin: `career` grava no clone local de `amadorgabriel/Experiences` (`EXPERIENCES_DIR`).
+- Dados pessoais nunca ficam dentro de um plugin: `career` grava no clone local de `amadorgabriel/career-data` (`CAREER_DATA_DIR`).
 - `archive/` guarda plugins congelados. Catálogos e scripts não leem essa pasta.
 - Os scripts em `scripts/` copiam os plugins para `~/.cursor/plugins/local/` e as skills soltas (`in-progress/` e `external/`) para `~/.claude/skills` e `~/.cursor/skills`, falhando em colisão de nome.
 - Skills sob `_/` (gitignored) são locais e não fazem parte do repositório nem dos scripts de instalação.

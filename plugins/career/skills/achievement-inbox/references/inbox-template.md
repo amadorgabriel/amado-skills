@@ -1,6 +1,6 @@
 # Inbox month template
 
-Used only when `inbox/YYYY-MM.md` and `templates/inbox.md` are both missing. A clone file `templates/inbox.md` replaces this skeleton; still substitute `{{YYYY-MM}}`.
+Used only when `companies/<slug>/inbox/YYYY-MM.md` and `docs/templates/inbox.md` are both missing. A clone file `docs/templates/inbox.md` replaces this skeleton; still substitute `{{YYYY-MM}}`. Follow `docs/schema/frontmatter.md` when that file exists.
 
 ```markdown
 ---

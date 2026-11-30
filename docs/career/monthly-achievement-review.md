@@ -2,7 +2,7 @@
 
 ## O que faz
 
-Fecha um mês em `achievements/AAAA/AAAA-MM.md`. Junta o inbox com as fontes que existirem na máquina (Jira, Confluence, GitHub, Teams, Outlook, calendário, transcrições do Whisper Flow, Slack da Codurance, Gmail, cursos e horas do Memento). Fonte ausente é pulada e registrada na seção Fontes.
+Fecha um mês de uma empresa (slug padrão `codurance-protege`) em `sanitized/<slug>/achievements/AAAA-MM.md`. O rascunho cru fica em `companies/<slug>/achievements/AAAA-MM.md` e as fontes em `companies/<slug>/sources/`. Junta o inbox com as fontes que existirem na máquina (Jira, Confluence, GitHub, Teams, Outlook, calendário, transcrições do Whisper Flow, Slack da Codurance, Gmail, cursos e horas do Memento). Fonte ausente é pulada e registrada na seção Fontes.
 
 Em seguida faz cinco perguntas (maior conquista, problema resolvido, feedback, aprendizado, o que melhorar) e condensa em Ação + Impacto + Métrica + Evidência. Métrica só entra como confirmada, estimada ou `[MÉTRICA A CONFIRMAR]`. Números que ninguém informou não aparecem.
 
@@ -14,7 +14,7 @@ Antes de gravar, um passe tira nomes confidenciais do cliente, código, segredos
 - **Use quando:** o mês está maduro o bastante para virar registro de carreira.
 - **Durante o mês:** use [achievement-inbox](./achievement-inbox.md).
 - **A cada três meses:** use [quarterly-rollup](./quarterly-rollup.md).
-- **Empresa anterior:** use [experience-backfill](./experience-backfill.md), que grava em `companies/`.
+- **Empresa anterior:** use [experience-backfill](./experience-backfill.md), que grava `sanitized/<slug>/profile.md`.
 
 ## Dúvidas comuns
 
@@ -32,7 +32,7 @@ Sim. Linhas marcadas `confirmada` e a seção "Notas do usuário" permanecem. O 
 
 ## Está funcionando se
 
-- Existe `achievements/AAAA/AAAA-MM.md` com as seções do modelo, em português.
+- Existe `sanitized/<slug>/achievements/AAAA-MM.md` com as seções do modelo, em português, e o rascunho cru em `companies/<slug>/achievements/AAAA-MM.md`.
 - Cada conquista tem Ação, Impacto, Métrica e Evidência, e a métrica está marcada.
 - A seção Fontes diz `coletado`, `vazio` ou `ausente` para cada fonte.
 - O passe de sanitização mostrou o diff e só então gravou.

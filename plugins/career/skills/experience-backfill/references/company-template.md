@@ -1,10 +1,10 @@
 # Company file template
 
-Contract for `companies/<slug>.md`. Body text is Brazilian Portuguese.
+Contract for `sanitized/<slug>/profile.md`. Body text is Brazilian Portuguese.
 
-A clone file `templates/company.md` replaces this skeleton. Substitute `{{COMPANY}}` and `{{SLUG}}`.
+A clone file `docs/templates/company.md` replaces this skeleton. Substitute `{{COMPANY}}` and `{{SLUG}}`. Follow `docs/schema/frontmatter.md` when that file exists.
 
-`<slug>` is the company name in lowercase ASCII, accents removed, spaces and punctuation turned into single hyphens.
+`<slug>` comes from the clone reference: `codurance-protege`, `spott`, `etiqueta-certa`, or `senai-istic`. A name outside that list becomes a kebab slug only after the user confirms it.
 
 ## Rules
 
