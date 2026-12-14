@@ -27,3 +27,7 @@ Um rascunho dentro do plugin seria publicado. Uma skill de terceiro dentro de um
 ## Nota (2026-11-30)
 
 Plugins distribuídos em `plugins/`: `career` e `productivity` (skill `/understand`, uma issue Linear no Backlog). Publicar `productivity` seguiu a decisão desta ADR: pasta autocontida, os dois catálogos e a doc em `docs/productivity/`.
+
+## Nota (2026-12-14)
+
+Entraram no plugin `productivity`, ao lado de `/understand`: `ai-output-triage` (tria uma saída de IA antes da leitura; as frases de ancoragem ficam no chat ou num documento que o usuário já mantém) e `daily-routine-skeleton` (esqueleto do próximo dia útil, no fim do expediente). Publicar seguiu esta ADR: skills em `plugins/productivity/skills/`, docs em `docs/productivity/`, versão `0.4.0` nos dois `plugin.json`.

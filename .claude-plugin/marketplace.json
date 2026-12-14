@@ -18,9 +18,9 @@
     {
       "name": "productivity",
       "source": "./plugins/productivity",
-      "description": "Triagem: uma descrição livre vira uma issue Linear no Backlog do projeto certo.",
+      "description": "Triagem e rotina: issue Linear no Backlog, triagem de saída de IA, e o esqueleto do próximo dia útil.",
       "category": "productivity",
-      "keywords": ["linear", "issues", "backlog", "understand"]
+      "keywords": ["linear", "issues", "backlog", "understand", "triage", "ai-output", "routine"]
     }
   ]
 }

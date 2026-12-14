@@ -1,6 +1,6 @@
 # amado-skills
 
-Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com skills de carreira, triagem de issues no Linear, rascunhos em evolução e uma curadoria de skills externas.
+Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com skills de carreira, triagem de issues no Linear, triagem de saídas de IA, esqueleto do dia útil, rascunhos em evolução e uma curadoria de skills externas.
 
 ## Estrutura
 
@@ -9,7 +9,7 @@ Marketplace pessoal de plugins para agentes de IA (Claude Code e Cursor), com sk
 .cursor-plugin/marketplace.json   # mesmo catálogo para Cursor
 plugins/
 ├── career/                       # plugin: inbox, revisão mensal, trimestre e backfill
-└── productivity/                 # plugin: /understand, uma issue Linear no Backlog
+└── productivity/                 # plugin: /understand, ai-output-triage, daily-routine-skeleton
 drafts/                           # rascunhos autorais por plugin, só o script
 skills/
 └── external/                     # cópias congeladas de skills de terceiros, por autor
@@ -20,11 +20,11 @@ scripts/
 docs/
 ├── adr/                          # decisões de arquitetura do repositório
 ├── career/                       # docs humanas do plugin career
-├── productivity/                 # doc humana de /understand
+├── productivity/                 # docs humanas do plugin productivity
 └── writing-skills.md             # guia de autoria e publicação de skills
 ```
 
-Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `career` grava no clone local de `amadorgabriel/career-data` (`CAREER_DATA_DIR`), e o `productivity` grava a issue no Linear.
+Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` e `skills/<skill>/SKILL.md`. Dados pessoais nunca ficam dentro dos plugins: o `career` grava no clone local de `amadorgabriel/career-data` (`CAREER_DATA_DIR`). O `productivity` grava a issue de `/understand` no Linear. As frases de `ai-output-triage` e o esqueleto de `/daily-routine-skeleton` ficam no chat ou num documento que você já mantém.
 
 ## Plugins
 
@@ -42,6 +42,8 @@ Cada plugin é uma pasta autocontida com `.claude-plugin/plugin.json`, `.cursor-
 | Skill | Invocação | O que entrega | Documentação |
 | --- | --- | --- | --- |
 | [`understand`](plugins/productivity/skills/understand/SKILL.md) | Usuário (`/understand`) | Uma issue Linear em Backlog, no projeto certo, depois do OK | [docs/productivity/understand.md](docs/productivity/understand.md) |
+| [`ai-output-triage`](plugins/productivity/skills/ai-output-triage/SKILL.md) | Modelo | Lista do que revisar, um item por linha, antes da leitura completa | [docs/productivity/ai-output-triage.md](docs/productivity/ai-output-triage.md) |
+| [`daily-routine-skeleton`](plugins/productivity/skills/daily-routine-skeleton/SKILL.md) | Usuário (`/daily-routine-skeleton`) | Esqueleto do próximo dia útil, com foco e revisão da manhã | [docs/productivity/daily-routine-skeleton.md](docs/productivity/daily-routine-skeleton.md) |
 
 ## Outros buckets
 
