@@ -15,7 +15,7 @@
     {
       "name": "productivity",
       "source": "plugins/productivity",
-      "description": "Triagem: uma descrição livre vira uma issue Linear no Backlog do projeto certo."
+      "description": "Triagem: uma descrição livre vira uma issue Linear no Backlog, e uma saída de IA vira a lista do que revisar."
     }
   ]
 }
