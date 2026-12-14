@@ -35,7 +35,7 @@ Pronto quando cada fonte foi lida ou nomeada como indisponível, e a lista de ca
 
 ## 2. Perguntar só o crítico
 
-Faça no máximo duas perguntas curtas, e só quando faltar algo crítico para ordenar o dia. Exemplo: qual é a prioridade de amanhã, se Linear, agenda e notas não apontam uma.
+Faça no máximo duas perguntas curtas, e só quando faltar algo crítico para ordenar o dia. Exemplos: qual é a prioridade de amanhã, se as fontes não apontam uma; qual é o fim observável, se uma candidata ainda é atividade.
 
 Se nada crítico falta, monte o esqueleto no mesmo turno. Se perguntar, a mensagem termina aí. O esqueleto espera a resposta.
 
@@ -47,16 +47,30 @@ Ordem: compromissos da agenda ancorados no horário, depois o foco por prioridad
 
 O foco tem no máximo 5 itens. Com candidatos de sobra, escolha de 3 a 5. Com menos de 3 candidatos reais, liste os que existem. Não invente tarefa para completar o número. O que ficou de fora vai para **Se sobrar tempo**, em lista curta.
 
-Cada item de foco traz:
-
-- título
-- fonte: link da issue no Linear, reunião ou agenda
-- por que importa, em uma linha
-- **Pronto quando:** nas palavras de Gabriel, reaproveitando frase de issue, nota ou mensagem. Se a frase for criada por você, marque `(sugestão)`.
+Cada item de foco traz título, fonte (link da issue no Linear, reunião ou agenda), por que importa em uma linha, e **Pronto quando**. Cada item de **Se sobrar tempo** traz título, fonte e **Pronto quando**.
 
 Não atribua horário novo às tarefas de foco.
 
-Pronto quando a agenda está ancorada, o foco cabe no teto, cada item tem fonte e pronto quando, e o excedente está em **Se sobrar tempo**.
+### Pronto quando
+
+Obrigatório em toda tarefa do esqueleto, no foco e em **Se sobrar tempo**. A linha diz o fim observável, em uma linha, concreto e verificável. Estado final, não atividade: "PR revisado e comentário postado", não "revisar o PR".
+
+Tarefa sem essa linha fica de fora. Se o fim não cabe numa frase, quebre a tarefa em partes que tenham fim, ou esclareça antes (isso entra nas duas perguntas do passo 2).
+
+Escreva nas palavras de Gabriel, nesta ordem:
+
+1. Texto que ele já escreveu no Linear: **Critérios de aceite**, depois a descrição, o título e os comentários.
+2. Notas da reunião ou mensagens dele.
+
+Frase que você monta a partir desse material, em vez de copiar uma frase pronta, leva `(sugestão)`. A sugestão sai do que ele já escreveu, primeiro na issue. Não invente um fim que o texto dele não sustenta.
+
+| Atividade | Pronto quando |
+| --- | --- |
+| revisar o PR | PR revisado e comentário postado |
+| fazer o deploy | deploy feito em staging e link enviado ao Pellissari |
+| escrever o plano | plano de rollback escrito na issue |
+
+Pronto quando a agenda está ancorada, o foco cabe no teto, toda tarefa do foco e de **Se sobrar tempo** tem a linha de fim observável, e nenhuma tarefa entrou sem ela.
 
 ## 4. Revisão da manhã
 
@@ -66,7 +80,7 @@ Feche com a seção **Revisão da manhã**. Convide Gabriel a reordenar, cortar 
 2. O pronto quando ainda vale?
 3. Entrou algo de noite?
 
-Quando ele reordenar, cortar ou trocar, aplique essa ordem e pare. Não argumente para restaurar a ordem da noite.
+Quando ele reordenar, cortar ou trocar, aplique essa ordem e pare. Não argumente para restaurar a ordem da noite. Tarefa nova que ele acrescentar também leva **Pronto quando** antes de entrar na lista.
 
 Pronto quando a seção fecha o esqueleto e uma mudança posterior de Gabriel fica no lugar da ordem anterior.
 
@@ -78,7 +92,7 @@ Pronto quando a oferta foi feita uma vez, e nada foi criado na agenda nem altera
 
 ## Exemplo
 
-Sexta à noite. Linear respondeu. A agenda não respondeu. Ele colou a nota da reunião.
+Sexta à noite. Linear respondeu. A agenda não respondeu. Ele colou: "mando o número de sexta no canal antes do reporte". A issue WOR-14 descreve "escrever o plano de rollback na issue". A WOR-9 traz em Critérios de aceite: "PR revisado e comentário postado".
 
 Agente:
 
@@ -93,18 +107,18 @@ Agenda indisponível nesta rodada.
 
 ## Foco
 
-1. Mandar o status com o número de sexta
+1. Número de sexta no canal
    Fonte: reunião de hoje com o Pellissari.
    Por quê: você se comprometeu a enviar o número antes do reporte.
-   Pronto quando: o status está no canal, com o número de sexta.
+   Pronto quando: número de sexta enviado no canal, antes do reporte. (sugestão)
 2. Plano de rollback da coluna legacy_id
    Fonte: https://linear.app/amadorgabriel/issue/WOR-14
    Por quê: a migração de segunda remove a coluna.
-   Pronto quando: o plano de rollback está escrito na issue. (sugestão)
+   Pronto quando: plano de rollback escrito na issue. (sugestão)
 
 ## Se sobrar tempo
 
-- Ler o PR do timeout do checkout. Fonte: https://linear.app/amadorgabriel/issue/WOR-9
+- PR do timeout do checkout. Fonte: https://linear.app/amadorgabriel/issue/WOR-9. Pronto quando: PR revisado e comentário postado.
 
 ## Revisão da manhã
 

@@ -30,4 +30,4 @@ Plugins distribuídos em `plugins/`: `career` e `productivity` (skill `/understa
 
 ## Nota (2026-12-14)
 
-Entraram no plugin `productivity`, ao lado de `/understand`: `ai-output-triage` (tria uma saída de IA antes da leitura; as frases de ancoragem ficam no chat ou num documento que o usuário já mantém) e `daily-routine-skeleton` (esqueleto do próximo dia útil, no fim do expediente). Publicar seguiu esta ADR: skills em `plugins/productivity/skills/`, docs em `docs/productivity/`, versão `0.3.0` nos dois `plugin.json`.
+Entraram no plugin `productivity`, ao lado de `/understand`: `ai-output-triage` (tria uma saída de IA antes da leitura; as frases de ancoragem ficam no chat ou num documento que o usuário já mantém) e `daily-routine-skeleton` (esqueleto do próximo dia útil, no fim do expediente). Publicar seguiu esta ADR: skills em `plugins/productivity/skills/`, docs em `docs/productivity/`, versão `0.4.0` nos dois `plugin.json`.
