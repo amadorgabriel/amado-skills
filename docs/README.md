@@ -28,3 +28,4 @@ As skills de agente **não** ficam nesta pasta. A fonte (o `SKILL.md` que o agen
 | --- | --- |
 | [`understand`](../plugins/productivity/skills/understand/SKILL.md) | [productivity/understand.md](./productivity/understand.md) |
 | [`ai-output-triage`](../plugins/productivity/skills/ai-output-triage/SKILL.md) | [productivity/ai-output-triage.md](./productivity/ai-output-triage.md) |
+| [`daily-routine-skeleton`](../plugins/productivity/skills/daily-routine-skeleton/SKILL.md) | [productivity/daily-routine-skeleton.md](./productivity/daily-routine-skeleton.md) |
